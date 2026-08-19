@@ -1,0 +1,48 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cv-maker
+  labels:
+    app: cv-maker
+spec:
+  replicas: {{ .Values.workloads.cv_maker.scale.min }}
+  selector:
+    matchLabels:
+      app: cv-maker
+  template:
+    metadata:
+      labels:
+        app: cv-maker
+    spec:
+      imagePullSecrets:
+        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
+      containers:
+        - name: cv-maker
+          image: "{{ .Values.workloads.cv_maker.image.repository }}:{{ .Values.workloads.cv_maker.image.tag }}"
+          imagePullPolicy: {{ .Values.workloads.cv_maker.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.workloads.cv_maker.port }}
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.workloads.cv_maker.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.workloads.cv_maker.port }}
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            failureThreshold: 3
+          env:
+            {{- range $k, $v := .Values.workloads.cv_maker.env }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.workloads.cv_maker.resources | nindent 12 }}

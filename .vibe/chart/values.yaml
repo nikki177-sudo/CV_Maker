@@ -1,0 +1,29 @@
+app: cv-maker
+
+imagePullSecrets:
+  - name: harness-registry
+
+ingress:
+  enabled: true
+  className: traefik
+  host: cv-maker.nitr.one
+
+workloads:
+  cv_maker:
+    image:
+      repository: harness0.harness.io/oci/abel-docker/cv-maker
+      tag: "bb27c5b"
+      pullPolicy: IfNotPresent
+    port: 3000
+    scale:
+      min: 1
+      max: 1
+    resources:
+      requests:
+        cpu: "0.5"
+        memory: "0.5G"
+      limits:
+        cpu: "0.5"
+        memory: "0.5G"
+    env:
+      {}

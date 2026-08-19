@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cv-maker
+  labels:
+    app: cv-maker
+spec:
+  type: ClusterIP
+  selector:
+    app: cv-maker
+  ports:
+    - name: http
+      port: {{ .Values.workloads.cv_maker.port }}
+      targetPort: http
+      protocol: TCP

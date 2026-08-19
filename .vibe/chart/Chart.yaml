@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cv-maker
+description: Helm chart for cv-maker
+type: application
+version: 0.1.0-bb27c5b
+appVersion: "bb27c5b"
