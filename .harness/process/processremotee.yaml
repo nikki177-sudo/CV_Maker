@@ -1,0 +1,19 @@
+process:
+  id: ProcessRemotee
+  name: ProcessRemotee
+  description: ""
+  phases:
+    - phase:
+        id: fdffdfd
+        name: fdffdfd
+        description: ""
+        owners:
+          - account.accountAdministrator
+        depends-on: []
+        outputs: {}
+        activities:
+          - activity: TestPlan
+            id: TestPlan
+            name: TestPlan
+            description: ""
+            depends-on: []
