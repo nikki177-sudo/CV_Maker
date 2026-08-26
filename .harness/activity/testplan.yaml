@@ -1,0 +1,17 @@
+activity:
+  description: ""
+  id: TestPlan
+  inputs: {}
+  name: TestPlan
+  outputs: {}
+  pipeline:
+    pipeline: default/BofADemo/ApprovalPipeline
+    inputSet:
+      pipeline: {}
+    stages: []
+    expression: {}
+    branch: ""
+    connectorRef: ""
+    parentEntityConnectorRef: ""
+    parentEntityRepoName: ""
+    repoIdentifier: ""
