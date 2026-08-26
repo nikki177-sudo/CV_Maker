@@ -1,0 +1,20 @@
+process:
+  id: RemoteProcessMain
+  name: RemoteProcessMain
+  description: ""
+  phases:
+    - phase:
+        id: dddd
+        name: dddd
+        description: ""
+        owners:
+          - account.AAAFF
+          - account.accountAdministrator
+        depends-on: []
+        outputs: {}
+        activities:
+          - activity: TestPlan2
+            id: TestPlan2
+            name: TestPlan2
+            description: ""
+            depends-on: []
