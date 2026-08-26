@@ -1,0 +1,19 @@
+process:
+  id: TestProcessDiff
+  name: TestProcessDiff
+  description: ""
+  phases:
+    - phase:
+        id: ccdff
+        name: ccdff
+        description: ""
+        owners:
+          - account.accountAdministrator
+        depends-on: []
+        outputs: {}
+        activities:
+          - activity: ActivityDifferentRepo
+            id: ActivityDifferentRepo
+            name: ActivityDifferentRepo
+            description: ""
+            depends-on: []
