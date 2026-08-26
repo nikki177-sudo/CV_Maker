@@ -1,0 +1,12 @@
+activity:
+  description: ""
+  id: TestPlan2
+  inputs: {}
+  name: TestPlan2
+  outputs: {}
+  pipeline:
+    pipeline: default/BofADemo/ApprovalPipeline
+    inputSet:
+      pipeline: {}
+    stages: []
+    expression: {}
